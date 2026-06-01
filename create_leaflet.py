@@ -120,23 +120,23 @@ TAG_COLORS = {
 def agenda_item(cell, time_str, title, subtitle=None, tag=None):
     """Ligne d'agenda avec time + titre + tag optionnel + sous-titre."""
     p = cell.add_paragraph()
-    p.paragraph_format.space_before = Pt(3)
+    p.paragraph_format.space_before = Pt(2)
     p.paragraph_format.space_after  = Pt(1)
 
     if time_str:
         r_time = p.add_run(f"{time_str}  ")
         r_time.bold = True
-        r_time.font.size = Pt(8)
+        r_time.font.size = Pt(9.5)
         r_time.font.color.rgb = RGBColor(*bytes.fromhex(GOLD))
 
     r_title = p.add_run(title)
     r_title.bold = True
-    r_title.font.size = Pt(9)
+    r_title.font.size = Pt(11)
     r_title.font.color.rgb = RGBColor(*bytes.fromhex(WHITE))
 
     if tag and tag in TAG_COLORS:
         r_tag = p.add_run(f"  {tag}")
-        r_tag.font.size = Pt(6.5)
+        r_tag.font.size = Pt(8)
         r_tag.italic = True
         r_tag.font.color.rgb = RGBColor(*bytes.fromhex(TAG_COLORS[tag]))
 
@@ -145,11 +145,11 @@ def agenda_item(cell, time_str, title, subtitle=None, tag=None):
         p2.paragraph_format.space_before = Pt(0)
         p2.paragraph_format.space_after  = Pt(3)
         r2 = p2.add_run(f"      {subtitle}")
-        r2.font.size = Pt(7.5)
+        r2.font.size = Pt(9)
         r2.italic = True
         r2.font.color.rgb = RGBColor(*bytes.fromhex(LIGHTBLUE))
     else:
-        p.paragraph_format.space_after = Pt(4)
+        p.paragraph_format.space_after = Pt(3)
 
     divider(cell, "1E4080")
 
@@ -158,11 +158,11 @@ def stand_item(cell, name, presenter):
     p.paragraph_format.space_before = Pt(1)
     p.paragraph_format.space_after  = Pt(2)
     r1 = p.add_run(f"  ▸  {name}  ")
-    r1.font.size = Pt(8)
+    r1.font.size = Pt(9.5)
     r1.bold = True
     r1.font.color.rgb = RGBColor(*bytes.fromhex(WHITE))
     r2 = p.add_run(f"– {presenter}")
-    r2.font.size = Pt(7.5)
+    r2.font.size = Pt(8.5)
     r2.italic = True
     r2.font.color.rgb = RGBColor(*bytes.fromhex(LIGHTBLUE))
 
@@ -339,7 +339,7 @@ set_cell_bg(c_day2, NAVY)
 
 # ── LUNDI ────────────────────────────────────────────────
 
-section_hdr(c_day1, "LUNDI  22 JUIN", bg=BLUE, sz=13, sb=8, sa=6)
+section_hdr(c_day1, "LUNDI  22 JUIN", bg=BLUE, sz=15, sb=8, sa=6)
 
 agenda_j1 = [
     ("08:30",         "Shuttle departure from Paris",         None,                                "LOGISTICS"),
@@ -361,23 +361,23 @@ for t, title, sub, tag in agenda_j1:
 
 # ── MARDI ────────────────────────────────────────────────
 
-section_hdr(c_day2, "MARDI  23 JUIN", bg=BLUE2, sz=13, sb=8, sa=6)
+section_hdr(c_day2, "MARDI  23 JUIN", bg=BLUE2, sz=15, sb=8, sa=6)
 
 agenda_item(c_day2, "07:00 – 08:30", "Breakfast & Check-out", None, "MEAL")
 agenda_item(c_day2, "08:30 – 08:35", "Safety moment Cyber", "5 rooms", "TALK")
 
 # Tech stands bloc
 p_stands = c_day2.add_paragraph()
-p_stands.paragraph_format.space_before = Pt(3)
+p_stands.paragraph_format.space_before = Pt(2)
 p_stands.paragraph_format.space_after  = Pt(1)
 r_t = p_stands.add_run("08:30 – 10:30  ")
-r_t.bold = True; r_t.font.size = Pt(8)
+r_t.bold = True; r_t.font.size = Pt(9.5)
 r_t.font.color.rgb = RGBColor(*bytes.fromhex(GOLD))
 r_ti = p_stands.add_run("5 Tech Stands (20 min/stand)")
-r_ti.bold = True; r_ti.font.size = Pt(9)
+r_ti.bold = True; r_ti.font.size = Pt(11)
 r_ti.font.color.rgb = RGBColor(*bytes.fromhex(WHITE))
 r_tag = p_stands.add_run("  TALK")
-r_tag.font.size = Pt(6.5); r_tag.italic = True
+r_tag.font.size = Pt(8); r_tag.italic = True
 r_tag.font.color.rgb = RGBColor(*bytes.fromhex(TAG_COLORS["TALK"]))
 
 stands = [
@@ -401,14 +401,14 @@ agenda_item(c_day2, "16:00 – 16:15", "Closing speech (Jean-François)", "Audit
 agenda_item(c_day2, "16:45",         "Shuttle back to Paris", None, "LOGISTICS")
 
 # Légende
-section_hdr(c_day2, "LÉGENDE", bg=DARKBLUE, sz=8, sb=8, sa=3)
+section_hdr(c_day2, "LÉGENDE", bg=DARKBLUE, sz=9, sb=6, sa=3)
 p_leg = c_day2.add_paragraph()
 p_leg.paragraph_format.space_before = Pt(2)
 p_leg.paragraph_format.space_after  = Pt(4)
 p_leg.alignment = WD_ALIGN_PARAGRAPH.CENTER
 for label, col in [("● TALK","6AB0F5"),("  ● MEAL","4CAF7D"),("  ● ACTIVITY",GOLD),("  ● LOGISTICS","8899AA")]:
     r = p_leg.add_run(label)
-    r.font.size = Pt(7.5)
+    r.font.size = Pt(9)
     r.font.color.rgb = RGBColor(*bytes.fromhex(col))
 
 # ── save ─────────────────────────────────────────────────
